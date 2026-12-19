@@ -4,11 +4,13 @@
 
 Start the motor repair and add a diagnosis. Close it with a resolution note. A stale status update is rejected.
 
+[Open live demo ↗](https://fernando-bravox.github.io/fernando-bravox/workshop.html#shift) · [All seven projects](https://fernando-bravox.github.io/fernando-bravox/)
+
 ![Shift application](preview.jpg)
 
 ## Try it
 
-Download [index.html](index.html) and open it locally in a desktop browser. The standalone demo saves changes in browser storage and uses fictional data. The API edition runs separately.
+Download [index.html](https://github.com/fernando-bravox/shift-maintenance/raw/refs/heads/main/index.html) and open it locally in a desktop browser. The standalone demo saves changes in browser storage and uses fictional data. The API edition runs separately.
 
 ## Server edition
 
