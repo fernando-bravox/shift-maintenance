@@ -1,0 +1,9 @@
+{
+  "id": "shift",
+  "port": 4107,
+  "keys": [
+    "operations-v1-shift"
+  ],
+  "cover": "../preview.jpg",
+  "app": "../index.html"
+}
