@@ -412,3 +412,8 @@ header > div {
     --dim: black;
   }
 }
+
+.controls{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}.controls button{font-size:12px;margin:0;padding:6px}.controls button:last-child{color:#bb3442;background:#ffe8ea}
+@media(min-width:800px){.line{grid-template-columns:2fr 1fr 1fr 155px}.line .controls{justify-content:flex-end}} 
+
+.shift{--accent:#7bebb5;--panel:#19292b;--bg:#0d1b1f}#metrics article{padding:16px;border-radius:6px}strong{margin:6px 0;font-family:monospace}.lane{border-top:3px solid #fc9971;padding-top:12px}.lane:nth-child(2){border-color:#82baff}.lane:last-child{border-color:#7bebb5}.lane article{border-radius:6px}.lane .controls button{width:auto;flex:1}

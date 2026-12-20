@@ -23,7 +23,7 @@ function firebase(string $method, string $path, ?array $body=null, ?string $etag
 
 function maintenance(?array $input): array {
     if ($input !== null) {
-        $action = option($input,'action',['create','advance']);
+        $action = option($input,'action',['create','advance','delete','update']);
         if ($action === 'create') {
             $row = ['title'=>title($input),'asset'=>option($input,'asset',['Pump 04','Truck 17','Motor 08','Generator 02']),
                     'priority'=>option($input,'priority',['High','Normal','Low']),'status'=>'Open','history'=>[]];
@@ -34,9 +34,20 @@ function maintenance(?array $input): array {
             [$row,$etag] = firebase('GET','/'.$id);
             if (!$etag || !$row || $row['status'] !== ($input['from'] ?? '') || $row['status']==='Closed')
                 throw new DomainException('Order changed or closed.');
+            if ($action==='delete'||$action==='update') {
+                if ($row['status']!=='Open') throw new DomainException('Order changed or closed.');
+                if ($action==='delete') firebase('DELETE','/'.$id,null,$etag);
+                else {
+                    $row['title']=title($input);
+                    $row['asset']=option($input,'asset',['Pump 04','Truck 17','Motor 08','Generator 02']);
+                    $row['priority']=option($input,'priority',['High','Normal','Low']);
+                    firebase('PUT','/'.$id,$row,$etag);
+                }
+            } else {
             $row['status'] = $row['status']==='Open' ? 'In progress' : 'Closed';
             $row['history'][] = ['status'=>$row['status'],'note'=>title($input),'at'=>gmdate('c')];
             firebase('PUT','/'.$id,$row,$etag);
+            }
         }
     }
     [$rows] = firebase('GET','');
