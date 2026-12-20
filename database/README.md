@@ -1,0 +1,1 @@
+The Firebase emulator stores each authenticated account's orders under `/orders/<account-id>`. Start the local emulator using the root firebase.json; export/import a local snapshot with the Firebase CLI for persistence. The separate SQLite account schema is in accounts.sql.

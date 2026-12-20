@@ -20,4 +20,9 @@ Use PHP 8.2+ with HTTP streams, Java and Firebase CLI. Start the local emulator 
 
 Run `php -S 127.0.0.1:8181 -t public` and open http://127.0.0.1:8181. In another terminal run `python3 test.py` to seed fictional data and test the API against a disposable database. Refresh the page to load the records.
 
-GET /api.php lists records. POST /api.php accepts application/json. See [test requests](test.py). Use `python3 build.py` to regenerate the offline application. Keep the unauthenticated service on localhost.
+GET /api.php lists records. POST /api.php accepts application/json. See [test requests](test.py). Use `python3 build.py` to regenerate the offline application. Keep the service local until HTTPS and a reverse proxy are configured.
+
+## Accounts and local data
+
+Install PHP 8.2+ with PDO SQLite. Run the server with `-t public` and open `account.php` to register. Sessions and password hashes persist locally; each account has isolated operational records. Account profiles, recent activity and logout are available from the workspace. No cloud database subscription is required. `data/` contains runtime SQLite data and PHP sessions and is excluded from Git; the schema is in `database/accounts.sql`. Set `APP_DATA_DIR` to your private persistent directory. Configure HTTPS, `COOKIE_SECURE=true` and `APP_ORIGIN` before public deployment. Use `firebase emulators:start --only database --project demo-workshop --import=./data/firebase --export-on-exit=./data/firebase` after an initial snapshot exists; for first run omit `--import`.
+No password reset/email delivery is configured. Use `python3 test.py` on a disposable instance to test registration and the workflow.
