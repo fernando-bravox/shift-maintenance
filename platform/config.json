@@ -2,7 +2,8 @@
   "id": "shift",
   "port": 4107,
   "keys": [
-    "operations-v1-shift"
+    "operations-v1-shift",
+    "sections"
   ],
   "cover": "../preview.jpg",
   "app": "../index.html"

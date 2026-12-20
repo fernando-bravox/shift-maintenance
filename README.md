@@ -8,6 +8,16 @@ Create, update and remove open work orders. Starting a job preserves the diagnos
 
 ![Shift application](preview.jpg)
 
+## Workspace navigation
+
+**Overview** · Work orders · Asset history · Parts inventory · Service plan · Maintenance report
+
+**Resumen** · Órdenes · Historial de equipos · Repuestos · Preventivos · Mantenimiento
+
+Open a report row to schedule a follow-up. Search and filter the report before exporting CSV. The calendar and parts inventory records are saved with the active account and workspace. Guest changes last only for the current visit.
+
+Entra desde el portafolio o usa el servidor SQLite para ver las seis secciones. El archivo HTML sin sesión mantiene la vista principal.
+
 ## Run Shift with accounts and SQLite
 
 [Download this repository as a ZIP](https://github.com/fernando-bravox/shift-maintenance/archive/refs/heads/main.zip). Extract it, open a terminal at the repository root and use Node.js 24. This edition uses built-in Node modules and the bundled browser client.
